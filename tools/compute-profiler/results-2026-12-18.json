@@ -1,0 +1,129 @@
+{
+  "node": "v24.22.1",
+  "platform": "linux/x64",
+  "grid": {
+    "nx": 44,
+    "nz": 460,
+    "cells": 20240,
+    "fieldsFloat32": 12,
+    "bytesFloat32Fields": 971520,
+    "note": "plus Float64 sediment stores 3x cells x8B = 485760B, load arrays same again"
+  },
+  "results": [
+    {
+      "name": "hydro update 1/8 table flow0.4 erosion",
+      "n": 200,
+      "totalMs": 2233.76,
+      "perCallUs": 11168.8,
+      "sink": 173.1
+    },
+    {
+      "name": "hydro sample table flow0.4 erosion",
+      "n": 20000,
+      "totalMs": 9.32,
+      "perCallUs": 0.5,
+      "sink": 18765.39
+    },
+    {
+      "name": "hydro update 1/8 table flow1.0 erosion",
+      "n": 200,
+      "totalMs": 2559.18,
+      "perCallUs": 12795.9,
+      "sink": 426.629
+    },
+    {
+      "name": "hydro sample table flow1.0 erosion",
+      "n": 20000,
+      "totalMs": 14.54,
+      "perCallUs": 0.7,
+      "sink": 46609.607
+    },
+    {
+      "name": "hydro update 1/8 table flow2.0 erosion",
+      "n": 200,
+      "totalMs": 2580.28,
+      "perCallUs": 12901.4,
+      "sink": 805.088
+    },
+    {
+      "name": "hydro sample table flow2.0 erosion",
+      "n": 20000,
+      "totalMs": 5.87,
+      "perCallUs": 0.3,
+      "sink": 90923.009
+    },
+    {
+      "name": "hydro update 1/8 table flow1.0 no-erosion",
+      "n": 200,
+      "totalMs": 861.83,
+      "perCallUs": 4309.2,
+      "sink": 425.579
+    },
+    {
+      "name": "hydro sample table flow1.0 no-erosion",
+      "n": 20000,
+      "totalMs": 5.85,
+      "perCallUs": 0.3,
+      "sink": 45521.224
+    },
+    {
+      "name": "hydro update 1/8 base flow1.0 erosion",
+      "n": 200,
+      "totalMs": 2441.2,
+      "perCallUs": 12206,
+      "sink": 426.629
+    },
+    {
+      "name": "hydro sample base flow1.0 erosion",
+      "n": 20000,
+      "totalMs": 5.87,
+      "perCallUs": 0.3,
+      "sink": 46609.607
+    }
+  ],
+  "amortizedSolverUsPer60fpsFrame": 1706.1,
+  "inventory": {
+    "srcFiles": 134,
+    "srcLines": 36276,
+    "srcBytes": 1750743,
+    "shaderCharsApprox": 251656,
+    "terrainBytes": 3824216
+  },
+  "tiers": {
+    "low": {
+      "pixelBudget": 680000,
+      "shadow": 1024,
+      "mirrorScale": 0.38,
+      "waterColumns": 58,
+      "msaa": 0
+    },
+    "defaultAdaptive": {
+      "pixelBudget": 2073600,
+      "shadow": 2048,
+      "mirrorScale": 0.55,
+      "vesselScale": 0.329,
+      "waterColumns": 144,
+      "msaa": 0
+    },
+    "high": {
+      "pixelBudget": 3200000,
+      "shadow": 4096,
+      "mirrorScale": 0.55,
+      "vesselScale": 0.329,
+      "waterColumns": 144,
+      "msaa": 2
+    },
+    "software": {
+      "pixelBudget": 195000,
+      "shadow": 1024
+    }
+  },
+  "passes": [
+    "sun shadow (PCFSoft, autoUpdate off, on dirty)",
+    "refraction terrain RT (full res + terrain margin, HalfFloat+depth)",
+    "reflection mirror RT (0.38-0.55 scale, mipmapped, period-gated on low)",
+    "vessel reflection RT (0.329 scale, high/default only)",
+    "main scene to lens frame RT",
+    "lens/temporal final pass to canvas"
+  ]
+}
